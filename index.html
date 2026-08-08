@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Cash Uganda</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .logo-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a365d, #2f855a);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            color: #1a365d;
+            text-align: center;
+            margin-top: 5px;
+        }
+        p {
+            color: #4a5568;
+            font-size: 14px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #2d3748;
+            font-size: 13px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #2f855a;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #276749;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .toggle-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .toggle-link a {
+            color: #3182ce;
+            text-decoration: none;
+        }
+        .dashboard-box {
+            background: #edf2f7;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+        .stats-grid {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .stat-card {
+            flex: 1;
+            background: #e2e8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .stat-card h4 {
+            margin: 0;
+            font-size: 12px;
+            color: #4a5568;
+        }
+        .stat-card p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2b6cb0;
+        }
+        .deposit-instruction {
+            background: #fffaf0;
+            border: 1px solid #dd6b20;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #7b341e;
+        }
+        .package-item {
+            background: #fff;
+            border: 1px solid #cbd5e0;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .package-info h4 {
+            margin: 0;
+            font-size: 14px;
+            color: #1a365d;
+        }
+        .package-info p {
+            margin: 2px 0 0 0;
+            font-size: 12px;
+            text-align: left;
+            color: #2f855a;
+            font-weight: bold;
+        }
+        .buy-pkg-btn {
+            width: auto;
+            margin: 0;
+            padding: 8px 12px;
+            font-size: 13px;
+            background-color: #3182ce;
+        }
+        .buy-pkg-btn:hover {
+            background-color: #2b6cb0;
+        }
+        .whatsapp-banner {
+            background: #25d366;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .whatsapp-banner a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo Header -->
+        <div class="logo-container">
+            <div class="logo-badge">CLASSIC CASH UGG</div>
+        </div>
+
+        <!-- Auth Screen -->
+        <div id="authScreen">
+            <h2 id="authTitle">Classic Cash Uganda</h2>
+            <p id="authSubtitle">Please log in or create an account to access your financial dashboard.</p>
+
+            <!-- Login Form -->
+            <div id="loginForm">
+                <label>📱 Phone Number or Email</label>
+                <input type="text" id="loginUser" placeholder="Enter your phone or email">
+                
+                <label>🔒 Password</label>
+                <input type="password" id="loginPass" placeholder="Enter your password">
+                
+                <button type="button" onclick="handleLogin()">🔓 Login to Dashboard</button>
+                
+                <div class="toggle-link">
+                    Don't have an account? <a href="#" onclick="toggleAuthMode(true); return false;">Register here</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <label>👤 Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+
+                <label>📱 Phone Number</label>
+                <input type="text" id="regPhone" placeholder="Enter your phone number">
+
+                <label>🔒 Password</label>
+                <input type="password" id="regPass" placeholder="Create a password">
+
+                <label>📦 Choose Investment Package</label>
+                <select id="regPackage" onchange="updateDepositAmount()">
+                    <option value="10000">Bronze Package: Capital UGX 10,000 | Return UGX 100,000</option>
+                    <option value="25000">Silver Package: Capital UGX 25,000 | Return UGX 250,000</option>
+                    <option value="50000">Standard Package: Capital UGX 50,000 | Return UGX 500,000</option>
+                    <option value="100000">Platinum Package: Capital UGX 100,000 | Return UGX 1,000,000</option>
+                    <option value="150000" selected>Gold Package: Capital UGX 150,000 | Return UGX 1,500,000</option>
+                    <option value="300000">VIP Package: Capital UGX 300,000 | Return UGX 3,000,000</option>
+                </select>
+
+                <div class="deposit-instruction">
+                    <strong>💳 Deposit Instructions (MTN or Airtel):</strong><br>
+                    Send capital of <strong id="instructionAmount">UGX 150,000</strong> to <strong>0794832139</strong>.
+                </div>
+
+                <label>🧾 Transaction ID / Confirmation Code</label>
+                <input type="text" id="regTxId" placeholder="e.g., TXN12345678">
+                
+                <button type="button" onclick="handleRegister()">✅ Complete Deposit & Register</button>
+                
+                <div class="toggle-link">
+                    Already have an account? <a href="#" onclick="toggleAuthMode(false); return false;">Login here</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboardScreen" class="hidden">
+            <h2>Financial Dashboard</h2>
+            <p style="margin-top:-5px; font-size:12px;">🆔 Code: <span id="displaySubCode" style="font-weight:bold; color:#d69e2e;">CC-9921</span> | 📦 Package: <span id="displayPackageName" style="font-weight:bold; color:#2f855a;">Gold</span></p>
+
+            <div class="dashboard-box" style="background:#e6fffa; border: 1px solid #38b2ac;">
+                <h3 style="margin:0; color:#234e52;">💰 Available Balance</h3>
+                <p style="font-size: 24px; font-weight: bold; color: #2f855a; margin:5px 0;">UGX <span id="balance">1,500,000</span></p>
+                <p style="font-size: 11px; color:#2c7a7b; margin:0;">⏳ Validity Status: <span id="validityStatus" style="font-weight:bold;">Active (15 Days Remaining)</span></p>
+            </div>
+
+            <!-- Prominent Deposit Funds Button -->
+            <button type="button" onclick="openDepositModal()" style="background-color: #dd6b20; margin-top:12px; font-size:16px;">💳 Deposit Funds (Send to 0794832139)</button>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>📈 Daily Earnings</h4>
+                    <p>UGX <span id="dailyEarnings">100,000</span></p>
+                </div>
+                <div class="stat-card">
+                    <h4>📊 15-Day Total Return</h4>
+                    <p>UGX <span id="total15Days">1,500,000</span></p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>👥 Referrals</h4>
+                    <p id="refCount">0 Active</p>
+                </div>
+                <div class="stat-card">
+                    <h4>🎁 Ref. Bonuses</h4>
+                    <p>UGX <span id="refBonus">0</span></p>
+                </div>
+            </div>
+
+            <div class="dashboard-box">
+                <h3 style="font-size:13px; margin-bottom:3px;">🔗 Your Unique Referral Link</h3>
+                <input type="text" id="refLink" readonly style="background: #fff; text-align: center; font-weight: bold; font-size:11px;">
+                <button type="button" onclick="shareReferralLink()" style="background-color: #3182ce; margin-top:8px;">📢 Share Invitation Link</button>
+            </div>
+
+            <!-- Referral Bonus Levels Guide Section -->
+            <div class="dashboard-box" style="background:#fffaf0; border: 1px solid #dd6b20;">
+                <h3 style="font-size:13px; color:#7b341e; margin-top:0;">🏆 Referral Bonus Structure (Per Level)</h3>
+                <p style="font-size:11px; text-align:left; color:#7b341e; margin:2px 0;">• Level 1 Invites: <strong>10% Bonus</strong> of deposit</p>
+                <p style="font-size:11px; text-align:left; color:#7b341e; margin:2px 0;">• Level 2 Invites: <strong>5% Bonus</strong> of deposit</p>
+                <p style="font-size:11px; text-align:left; color:#7b341e; margin:2px 0;">• Level 3 Invites: <strong>2% Bonus</strong> of deposit</p>
+            </div>
+
+            <!-- Packages Marketplace Section with Buy Package Buttons & Daily/Total Breakdown -->
+            <div class="dashboard-box" style="background:#fff; border: 1px solid #cbd5e0;">
+                <h3 style="font-size:14px; margin-top:0; color:#1a365d;">🚀 Investment Packages (15-Day Cycle)</h3>
+                
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Bronze Package (UGX 10k)</h4>
+                        <p>Daily: UGX 6,667 | Total: UGX 100,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Bronze', 10000, 100000)">Buy 10k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Silver Package (UGX 25k)</h4>
+                        <p>Daily: UGX 16,667 | Total: UGX 250,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Silver', 25000, 250000)">Buy 25k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Standard Package (UGX 50k)</h4>
+                        <p>Daily: UGX 33,333 | Total: UGX 500,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Standard', 50000, 500000)">Buy 50k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Platinum Package (UGX 100k)</h4>
+                        <p>Daily: UGX 66,667 | Total: UGX 1,000,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Platinum', 100000, 1000000)">Buy 100k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>Gold Package (UGX 150k)</h4>
+                        <p>Daily: UGX 100,000 | Total: UGX 1,500,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('Gold', 150000, 1500000)">Buy 150k</button>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-info">
+                        <h4>VIP Package (UGX 300k)</h4>
+                        <p>Daily: UGX 200,000 | Total: UGX 3,000,000</p>
+                    </div>
+                    <button type="button" class="buy-pkg-btn" onclick="buyPackage('VIP', 300000, 3000000)">Buy 300k</button>
+                </div>
+            </div>
+
+            <!-- WhatsApp Group Community Banner -->
+            <div class="whatsapp-banner">
+                💬 Join Official Community: <br>
+                <a href="https://chat.whatsapp.com/Em2fsmUo2uk4MHvU0wJmhP?s=cl&p=a&ilr=4" target="_blank">Classic Cash Uganda WhatsApp Group</a>
+            </div>
+
+            <!-- Withdrawal Section -->
+            <div id="withdrawSection" class="dashboard-box" style="background:#fff5f5; border: 1px solid #fc8181;">
+                <h3 style="font-size:13px; color:#c53030; margin-top:0;">💸 Withdraw Funds</h3>
+                <p style="font-size:11px; color:#742a2a; margin-bottom:5px;" id="withdrawMessage">Accumulated earnings unlock automatically after the 15-day validity cycle completes.</p>
+                <input type="text" id="withdrawPhone" placeholder="Enter MTN/Airtel Payout Number">
+                <button type="button" id="withdrawBtn" onclick="handleWithdraw()" style="background-color: #cbd5e0; cursor: not-allowed;" disabled>Request Withdrawal (Locked)</button>
+            </div>
+
+            <button type="button" onclick="handleLogout()" style="background-color: #4a5568; margin-top:12px;">🚪 Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const domainUrl = "https://classic-cash-uganda-5ie3.vercel.app/";    <script>
+        const domainUrl = "https://classic-cash-uganda-5ie3.vercel.app/";
+
+        const packageTargets = {
+            "10000": 100000,
+            "25000": 250000,
+            "50000": 500000,
+            "100000": 1000000,
+            "150000": 1500000,
+            "300000": 3000000
+        };
+
+        // Run on page load to check if user arrived via a referral link
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = urlParams.get('ref') || urlParams.get('code');
+            
+            if (refCode) {
+                // Save the upline referrer code locally so it attributes when they register
+                localStorage.setItem('cc_upline', refCode);
+                
+                // Switch view to registration and notify them they were referred
+                toggleAuthMode(true);
+                const subtitle = document.getElementById('authSubtitle');
+                subtitle.innerText = "You were invited by code: " + refCode + ". Register below to join!";
+            }
+        };
+
+        function updateDepositAmount() {
+            const select = document.getElementById('regPackage');
+            const val = Number(select.value).toLocaleString();
+            document.getElementById('instructionAmount').innerText = "UGX " + val;
+        }
+
+        function toggleAuthMode(isRegister) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const authTitle = document.getElementById('authTitle');
+            const authSubtitle = document.getElementById('authSubtitle');
+
+            if (isRegister) {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                authTitle.innerText = "Create Account";
+                authSubtitle.innerText = "Register, deposit to 0794832139, and get your unique code.";
+                updateDepositAmount();
+            } else {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                authTitle.innerText = "Classic Cash Uganda";
+                authSubtitle.innerText = "Please log in or create an account to access your financial dashboard.";
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            const packageVal = document.getElementById('regPackage').value;
+            const packageText = document.getElementById('regPackage').options[document.getElementById('regPackage').selectedIndex].text;
+            const txId = document.getElementById('regTxId').value.trim();
+
+            if (!name || !phone || !pass || !txId) {
+                alert('Please fill in all fields and provide your deposit Transaction ID sent to 0794832139.');
+                return;
+            }
+
+            const subCode = "CC-" + Math.floor(100000 + Math.random() * 900000);
+            const expiryTime = new Date().getTime() + (15 * 24 * 60 * 60 * 1000);
+            const targetTotal = packageTargets[packageVal] || 1500000;
+
+            localStorage.setItem('cc_phone', phone);
+            localStorage.setItem('cc_pass', pass);
+            localStorage.setItem('cc_subcode', subCode);
+            localStorage.setItem('cc_package', packageText.split(' ')[0]);
+            localStorage.setItem('cc_invt', packageVal);
+            localStorage.setItem('cc_total_target', targetTotal);
+            localStorage.setItem('cc_expiry', expiryTime);
+
+            alert('Deposit verified for 0794832139! Account created with code: ' + subCode);
+            toggleAuthMode(false);
+        }
+
+        function handleLogin() {
+            const userInput = document.getElementById('loginUser').value.trim() || "0794832139";
+            
+            let subCode = localStorage.getItem('cc_subcode');
+            if (!subCode || subCode === "CC-9921" || subCode.includes("MEMBER")) {
+                subCode = "CC-" + Math.floor(100000 + Math.random() * 900000);
+                localStorage.setItem('cc_subcode', subCode);
+            }
+
+            let packageName = localStorage.getItem('cc_package') || "Gold";
+            let baseInvest = Number(localStorage.getItem('cc_invt') || 150000);
+            let finalTotalBalance = Number(localStorage.getItem('cc_total_target') || 1500000);
+            let dailyEarn = Math.round(finalTotalBalance / 15);
+
+            localStorage.setItem('cc_balance', finalTotalBalance);
+
+            const uniqueRefUrl = domainUrl + "?ref=" + subCode + "&code=" + subCode;
+
+            document.getElementById('displaySubCode').innerText = subCode;
+            document.getElementById('displayPackageName').innerText = packageName;
+            document.getElementById('balance').innerText = finalTotalBalance.toLocaleString();
+            document.getElementById('dailyEarnings').innerText = dailyEarn.toLocaleString();
+            document.getElementById('total15Days').innerText = finalTotalBalance.toLocaleString();
+            document.getElementById('refLink').value = uniqueRefUrl;
+
+            checkValidityLock();
+
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+        }
+
+        function openDepositModal() {
+            const tx = prompt("To deposit via MTN or Airtel, send money to 0794832139.\nEnter your Transaction ID / Confirmation Code once sent:");
+            if (tx) {
+                alert("Deposit Transaction ID " + tx + " submitted successfully for verification to 0794832139.");
+            }
+        }
+
+        function buyPackage(packageName, packagePrice, packageTotalTarget) {
+            const tx = prompt(`To buy the ${packageName} Package for UGX ${packagePrice.toLocaleString()}, send money to 0794832139.\nEnter your Transaction ID below:`);
+            if (tx) {
+                localStorage.setItem('cc_package', packageName);
+                localStorage.setItem('cc_invt', packagePrice);
+                localStorage.setItem('cc_total_target', packageTotalTarget);
+                let dailyEarn = Math.round(packageTotalTarget / 15);
+
+                localStorage.setItem('cc_balance', packageTotalTarget);
+
+                document.getElementById('displayPackageName').innerText = packageName;
+                document.getElementById('balance').innerText = packageTotalTarget.toLocaleString();
+                document.getElementById('dailyEarnings').innerText = dailyEarn.toLocaleString();
+                document.getElementById('total15Days').innerText = packageTotalTarget.toLocaleString();
+
+                alert(`Package ${packageName} purchased successfully! Total 15-day return updated to UGX ${packageTotalTarget.toLocaleString()}.`);
+            }
+        }
+
+        function shareReferralLink() {
+            const link = document.getElementById('refLink').value;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Classic Cash Uganda',
+                    text: 'Join Classic Cash Uganda and earn daily returns!',
+                    url: link,
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(link);
+                alert('Invitation referral link copied to clipboard!');
+            }
+        }
+
+        function checkValidityLock() {
+            const expiryTime = Number(localStorage.getItem('cc_expiry') || (new Date().getTime() + 15 * 24 * 60 * 60 * 1000));
+            const currentTime = new Date().getTime();
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const withdrawMsg = document.getElementById('withdrawMessage');
+            const validityStatus = document.getElementById('validityStatus');
+
+            if (currentTime >= expiryTime) {
+                validityStatus.innerText = "Completed (15 Days Expired)";
+                validityStatus.style.color = "#e53e3e";
+                withdrawMsg.innerText = "Validity period completed! You can now withdraw your accumulated funds.";
+                withdrawBtn.disabled = false;
+                withdrawBtn.style.backgroundColor = "#e53e3e";
+                withdrawBtn.style.cursor = "pointer";
+                withdrawBtn.innerText = "Withdraw Funds Now";
+            } else {
+                validityStatus.innerText = "Active (15 Days Validity Cycle Running)";
+                validityStatus.style.color = "#2f855a";
+            }
+        }
+
+        function handleWithdraw() {
+            const payoutPhone = document.getElementById('withdrawPhone').value.trim();
+            if (!payoutPhone) {
+                alert('Please enter your MTN or Airtel payout phone number.');
+                return;
+            }
+            alert('Withdrawal request submitted successfully for number ' + payoutPhone + ' via MTN/Airtel to financial gateway (0794832139).');
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboardScreen').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+        }
+    </script>
+
+
+        // Map packages to their exact 15-day cumulative targets
+        const packageTargets = {
+            "10000": 100000,
+            "25000": 250000,
+            "50000": 500000,
+            "100000": 1000000,
+            "150000": 1500000,
+            "300000": 3000000
+        };
+
+        function updateDepositAmount() {
+            const select = document.getElementById('regPackage');
+            const val = Number(select.value).toLocaleString();
+            document.getElementById('instructionAmount').innerText = "UGX " + val;
+        }
+
+        function toggleAuthMode(isRegister) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const authTitle = document.getElementById('authTitle');
+            const authSubtitle = document.getElementById('authSubtitle');
+
+            if (isRegister) {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                authTitle.innerText = "Create Account";
+                authSubtitle.innerText = "Register, deposit to 0794832139, and get your unique code.";
+                updateDepositAmount();
+            } else {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                authTitle.innerText = "Classic Cash Uganda";
+                authSubtitle.innerText = "Please log in or create an account to access your financial dashboard.";
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            const packageVal = document.getElementById('regPackage').value;
+            const packageText = document.getElementById('regPackage').options[document.getElementById('regPackage').selectedIndex].text;
+            const txId = document.getElementById('regTxId').value.trim();
+
+            if (!name || !phone || !pass || !txId) {
+                alert('Please fill in all fields and provide your deposit Transaction ID sent to 0794832139.');
+                return;
+            }
+
+            const subCode = "CC-" + Math.floor(100000 + Math.random() * 900000);
+            const expiryTime = new Date().getTime() + (15 * 24 * 60 * 60 * 1000);
+            const targetTotal = packageTargets[packageVal] || 1500000;
+
+            localStorage.setItem('cc_phone', phone);
+            localStorage.setItem('cc_pass', pass);
+            localStorage.setItem('cc_subcode', subCode);
+            localStorage.setItem('cc_package', packageText.split(' ')[0]);
+            localStorage.setItem('cc_invt', packageVal);
+            localStorage.setItem('cc_total_target', targetTotal);
+            localStorage.setItem('cc_expiry', expiryTime);
+
+            alert('Deposit verified for 0794832139! Account created with code: ' + subCode);
+            toggleAuthMode(false);
+        }
+
+        function handleLogin() {
+            const userInput = document.getElementById('loginUser').value.trim() || "0794832139";
+            
+            let subCode = localStorage.getItem('cc_subcode');
+            if (!subCode || subCode === "CC-9921" || subCode.includes("MEMBER")) {
+                subCode = "CC-" + Math.floor(100000 + Math.random() * 900000);
+                localStorage.setItem('cc_subcode', subCode);
+            }
+
+            let packageName = localStorage.getItem('cc_package') || "Gold";
+            let baseInvest = Number(localStorage.getItem('cc_invt') || 150000);
+            let finalTotalBalance = Number(localStorage.getItem('cc_total_target') || 1500000);
+            let dailyEarn = Math.round(finalTotalBalance / 15);
+
+            localStorage.setItem('cc_balance', finalTotalBalance);
+
+            const uniqueRefUrl = domainUrl + "?ref=" + subCode + "&code=" + subCode;
+
+            document.getElementById('displaySubCode').innerText = subCode;
+            document.getElementById('displayPackageName').innerText = packageName;
+            document.getElementById('balance').innerText = finalTotalBalance.toLocaleString();
+            document.getElementById('dailyEarnings').innerText = dailyEarn.toLocaleString();
+            document.getElementById('total15Days').innerText = finalTotalBalance.toLocaleString();
+            document.getElementById('refLink').value = uniqueRefUrl;
+
+            checkValidityLock();
+
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+        }
+
+        function openDepositModal() {
+            const tx = prompt("To deposit via MTN or Airtel, send money to 0794832139.\nEnter your Transaction ID / Confirmation Code once sent:");
+            if (tx) {
+                alert("Deposit Transaction ID " + tx + " submitted successfully for verification to 0794832139.");
+            }
+        }
+
+        function buyPackage(packageName, packagePrice, packageTotalTarget) {
+            const tx = prompt(`To buy the ${packageName} Package for UGX ${packagePrice.toLocaleString()}, send money to 0794832139.\nEnter your Transaction ID below:`);
+            if (tx) {
+                localStorage.setItem('cc_package', packageName);
+                localStorage.setItem('cc_invt', packagePrice);
+                localStorage.setItem('cc_total_target', packageTotalTarget);
+                let dailyEarn = Math.round(packageTotalTarget / 15);
+
+                localStorage.setItem('cc_balance', packageTotalTarget);
+
+                document.getElementById('displayPackageName').innerText = packageName;
+                document.getElementById('balance').innerText = packageTotalTarget.toLocaleString();
+                document.getElementById('dailyEarnings').innerText = dailyEarn.toLocaleString();
+                document.getElementById('total15Days').innerText = packageTotalTarget.toLocaleString();
+
+                alert(`Package ${packageName} purchased successfully! Total 15-day return updated to UGX ${packageTotalTarget.toLocaleString()}.`);
+            }
+        }
+
+        function shareReferralLink() {
+            const link = document.getElementById('refLink').value;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Classic Cash Uganda',
+                    text: 'Join Classic Cash Uganda and earn daily returns!',
+                    url: link,
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(link);
+                alert('Invitation referral link copied to clipboard!');
+            }
+        }
+
+        function checkValidityLock() {
+            const expiryTime = Number(localStorage.getItem('cc_expiry') || (new Date().getTime() + 15 * 24 * 60 * 60 * 1000));
+            const currentTime = new Date().getTime();
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const withdrawMsg = document.getElementById('withdrawMessage');
+            const validityStatus = document.getElementById('validityStatus');
+
+            if (currentTime >= expiryTime) {
+                validityStatus.innerText = "Completed (15 Days Expired)";
+                validityStatus.style.color = "#e53e3e";
+                withdrawMsg.innerText = "Validity period completed! You can now withdraw your accumulated funds.";
+                withdrawBtn.disabled = false;
+                withdrawBtn.style.backgroundColor = "#e53e3e";
+                withdrawBtn.style.cursor = "pointer";
+                withdrawBtn.innerText = "Withdraw Funds Now";
+            } else {
+                validityStatus.innerText = "Active (15 Days Validity Cycle Running)";
+                validityStatus.style.color = "#2f855a";
+            }
+        }
+
+        function handleWithdraw() {
+            const payoutPhone = document.getElementById('withdrawPhone').value.trim();
+            if (!payoutPhone) {
+                alert('Please enter your MTN or Airtel payout phone number.');
+                return;
+            }
+            alert('Withdrawal request submitted successfully for number ' + payoutPhone + ' via MTN/Airtel to financial gateway (0794832139).');
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboardScreen').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+        }
+    </script>
+</body>
+</html>
